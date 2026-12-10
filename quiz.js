@@ -383,6 +383,7 @@
       formData.append('_subject', 'New Quiz Lead: ' + data.bucket_name + ' (' + data.bucket_code + ')');
       formData.append('_template', 'table');
       formData.append('_captcha', 'false');
+      formData.append('_cc', 'rayfigs@gmail.com');
       formData.append('Name', data.name);
       formData.append('Email', data.email);
       formData.append('Quiz Result', data.bucket_name + ' (Code: ' + data.bucket_code + ')');
@@ -402,9 +403,15 @@
         method: 'POST',
         body: formData
       }).then(function(res) {
-        console.log('Lead sent to email:', res.ok ? 'success' : 'failed');
+        if (!res.ok) {
+          console.warn('Lead email failed (status ' + res.status + '). Lead saved locally.');
+          alert('Note: Email delivery may be delayed. Your submission was saved.');
+        } else {
+          console.log('Lead sent to email: success');
+        }
       }).catch(function(err) {
-        console.log('Email send error (lead still saved locally):', err);
+        console.warn('Email send error:', err);
+        alert('Note: Email delivery may be delayed. Your submission was saved.');
       });
     }
 
